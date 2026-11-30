@@ -4,6 +4,8 @@
 
 Israeli TV, on-demand programs, radio and podcasts for Android phones, tablets and Android TV.
 
+[EasyVOD website and installation guide](https://nirz8.github.io/EasyVOD-updates/en/)
+
 📣 [EasyVOD on Telegram](https://t.me/EasyVOD) — new releases, changes and a pinned installation guide.
 
 ## Download
