@@ -71,7 +71,7 @@ class ReleaseValidation(Fixture):
             with self.subTest(invalid=invalid), self.assertRaises(PublicationError):
                 validate_manifest(dict(self.manifest, notesTelegram=invalid), self.release, self.root)
 
-    def test_welcome_and_announcements_link_to_both_website_guides(self):
+    def test_welcome_and_announcements_link_to_guides_and_discussion(self):
         guide_urls = [
             'https://nirz8.github.io/EasyVOD-updates/#install',
             'https://nirz8.github.io/EasyVOD-updates/en/#install',
@@ -79,12 +79,18 @@ class ReleaseValidation(Fixture):
         pinned = welcome(self.manifest)
         self.assertIn('href="https://nirz8.github.io/EasyVOD-updates/"', pinned['text'])
         self.assertEqual(DOWNLOAD, pinned['reply_markup']['inline_keyboard'][0][0]['url'])
+        discussion = pinned['reply_markup']['inline_keyboard'][-1][0]
+        self.assertEqual('💬 קבוצת הדיונים', discussion['text'])
+        self.assertRegex(discussion['url'], r'^https://t\.me/\+[A-Za-z0-9_-]+$')
         for message in (pinned, announcement(self.manifest)):
-            self.assertEqual(guide_urls, [button['url'] for button in message['reply_markup']['inline_keyboard'][1]])
+            keyboard = message['reply_markup']['inline_keyboard']
+            self.assertEqual(guide_urls, [button['url'] for button in keyboard[1]])
+            self.assertEqual([discussion], keyboard[-1])
 
     def test_landing_contains_current_version_and_tv_installation(self):
         message = welcome(self.manifest)
-        for text in ('1.2.3', '9977511', 'Downloader by AFTVnews', 'English', 'אין צורך להסיר'):
+        for text in ('1.2.3', '9977511', 'Downloader by AFTVnews', 'English', 'אין צורך להסיר',
+                     'שאלות', 'באג', 'רעיון לפיצ׳ר חדש'):
             self.assertIn(text, message['text'])
         self.assertLess(len(message['text']), 4096)
         self.assertLessEqual(len(CHANNEL_DESCRIPTION), 255)

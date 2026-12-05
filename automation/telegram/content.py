@@ -6,6 +6,7 @@ PREVIOUS_REPOSITORY = "Nirsassy/EasyVOD-updates"
 CHANNEL_ID = -1004460240173
 CHANNEL_USERNAME = "EasyVOD"
 BOT_USERNAME = "EasyVODUpdatesBot"
+DISCUSSION_BUTTON = {"text": "💬 קבוצת הדיונים", "url": "https://t.me/+w_leacTV5AViMDY0"}
 DOWNLOAD = f"https://github.com/{REPOSITORY}/releases/latest/download/EasyVOD.apk"
 WEBSITE = "https://nirz8.github.io/EasyVOD-updates/"
 GUIDE = f"{WEBSITE}#install"
@@ -48,7 +49,8 @@ def welcome(manifest):
         f"<b>הגרסה העדכנית: {version}</b>\n"
         "הממשק בעברית כברירת מחדל; אפשר לבחור אנגלית בהגדרות השפה.\n\n"
         f'🌐 <a href="{WEBSITE}">אתר EasyVOD</a> כולל את רשימת הערוצים ואת מדריכי ההתקנה.\n'
-        "🌍 English installation guide is available below.\n"
+        "🌍 English installation guide is available below.\n\n"
+        "💬 יש לכם שאלות, מצאתם באג או יש לכם רעיון לפיצ׳ר חדש? הצטרפו לקבוצת הדיונים.\n\n"
         "נהנים מהאפליקציה? שתפו את הערוץ עם חברים 💛"
     )
     return {"text": text, "parse_mode": "HTML", "link_preview_options": {"is_disabled": True},
@@ -56,6 +58,7 @@ def welcome(manifest):
                 [{"text": "📲 הורדת EasyVOD", "url": DOWNLOAD}],
                 [{"text": "📖 מדריך התקנה", "url": GUIDE}, {"text": "🌍 English guide", "url": ENGLISH}],
                 [{"text": "💛 תמיכה ב־EasyVOD", "url": "https://paypal.me/easyvod"}],
+                [DISCUSSION_BUTTON.copy()],
             ]}}
 
 
@@ -70,4 +73,5 @@ def announcement(manifest):
                 [{"text": "📲 הורדת העדכון", "url": apk_url(REPOSITORY, manifest["versionName"])}],
                 [{"text": "📖 מדריך התקנה", "url": GUIDE}, {"text": "🌍 English guide", "url": ENGLISH}],
                 [{"text": "📋 פרטי הגרסה", "url": f"https://github.com/{REPOSITORY}/releases/tag/v{manifest['versionName']}"}],
+                [DISCUSSION_BUTTON.copy()],
             ]}}
