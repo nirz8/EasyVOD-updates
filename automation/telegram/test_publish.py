@@ -34,7 +34,7 @@ class ReleaseValidation(Fixture):
     def test_legacy_manifest_links_render_with_current_owner(self):
         legacy = dict(self.manifest, apkUrl=self.manifest['apkUrl'].replace('/nirz8/', '/Nirsassy/'))
         validate_manifest(legacy, self.release, self.root)
-        message = announcement(legacy, 42)
+        message = announcement(legacy)
         self.assertEqual(self.manifest['apkUrl'], message['reply_markup']['inline_keyboard'][0][0]['url'])
 
     def test_corrupted_downloader_alias_blocks_publication(self):
@@ -54,22 +54,33 @@ class ReleaseValidation(Fixture):
                 validate_manifest(self.manifest, dict(self.release, **changes), self.root)
 
     def test_announcement_uses_only_the_separate_summary(self):
-        message = announcement(self.manifest, 42)
+        message = announcement(self.manifest)
         self.assertNotIn('<script>', message['text'])
         self.assertIn('&lt;script&gt;&amp;', message['text'])
         self.assertNotIn(self.manifest['notes'], message['text'])
         self.assertEqual(self.manifest['apkUrl'], message['reply_markup']['inline_keyboard'][0][0]['url'])
         self.assertEqual('https://github.com/nirz8/EasyVOD-updates/releases/tag/v1.2.3',
-                         message['reply_markup']['inline_keyboard'][1][1]['url'])
+                         message['reply_markup']['inline_keyboard'][2][0]['url'])
 
     def test_absent_summary_leaves_title_and_invalid_summary_is_rejected(self):
         legacy = dict(self.manifest)
         del legacy['notesTelegram']
         validate_manifest(legacy, self.release, self.root)
-        self.assertEqual('🚀 <b>EasyVOD 1.2.3 זמינה להורדה</b>', announcement(legacy, 42)['text'])
+        self.assertEqual('🚀 <b>EasyVOD 1.2.3 זמינה להורדה</b>', announcement(legacy)['text'])
         for invalid in (None, '', ' ', 'x' * 241, 'line one\nline two'):
             with self.subTest(invalid=invalid), self.assertRaises(PublicationError):
                 validate_manifest(dict(self.manifest, notesTelegram=invalid), self.release, self.root)
+
+    def test_welcome_and_announcements_link_to_both_website_guides(self):
+        guide_urls = [
+            'https://nirz8.github.io/EasyVOD-updates/#install',
+            'https://nirz8.github.io/EasyVOD-updates/en/#install',
+        ]
+        pinned = welcome(self.manifest)
+        self.assertIn('href="https://nirz8.github.io/EasyVOD-updates/"', pinned['text'])
+        self.assertEqual(DOWNLOAD, pinned['reply_markup']['inline_keyboard'][0][0]['url'])
+        for message in (pinned, announcement(self.manifest)):
+            self.assertEqual(guide_urls, [button['url'] for button in message['reply_markup']['inline_keyboard'][1]])
 
     def test_landing_contains_current_version_and_tv_installation(self):
         message = welcome(self.manifest)

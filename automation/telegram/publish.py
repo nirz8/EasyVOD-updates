@@ -148,7 +148,7 @@ def publish_verified(manifest, release, telegram, store, welcome_id):
         state["releases"][tag] = {"status": "pending", "release_id": release["id"],
             "version_code": manifest["versionCode"], "reserved_at": datetime.now(timezone.utc).isoformat()}
         store.save(state)
-        result = telegram.call("sendMessage", chat_id=CHANNEL_ID, **announcement(manifest, welcome_id))
+        result = telegram.call("sendMessage", chat_id=CHANNEL_ID, **announcement(manifest))
         if result.get("chat", {}).get("id") != CHANNEL_ID or type(result.get("message_id")) is not int:
             raise PublicationError("Unexpected Telegram acknowledgment; inspect the pending state before retrying.")
         print(json.dumps({"announcement_message_id": result["message_id"]}), flush=True)
@@ -187,7 +187,7 @@ def main():
         validate_manifest(manifest, release, directory)
     if args.dry_run:
         print(json.dumps({"dry_run": True, "release": release["tag_name"], "both_apks_verified": True,
-                          "announcement": announcement(manifest, config["welcome_message_id"]), "welcome": welcome(manifest)}, ensure_ascii=False)); return
+                          "announcement": announcement(manifest), "welcome": welcome(manifest)}, ensure_ascii=False)); return
     telegram = Telegram(os.environ.get("TELEGRAM_BOT_TOKEN", ""))
     telegram.verify()
     print(json.dumps(publish_verified(manifest, release, telegram, State(), config["welcome_message_id"])))

@@ -251,6 +251,18 @@ h1 span { color: var(--amber); }
 .phone-download { margin-block: 1.15rem 1.4rem; }
 .card-note { color: var(--muted); max-inline-size: 38ch; font-size: .91rem; }
 
+.channels { padding-block-start: 3.75rem; scroll-margin-block-start: 1.75rem; }
+.channel-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  border-block: 1px solid var(--line);
+}
+.channel-group { min-inline-size: 0; padding: 1.15rem 1.25rem; }
+.channel-group:first-child { padding-inline-start: 0; }
+.channel-group + .channel-group { border-inline-start: 1px solid var(--line); }
+.channel-group h3 { color: var(--amber); font-size: 1.03rem; font-weight: 750; margin-block-end: .3rem; }
+.channel-group p { color: var(--muted); font-size: .95rem; }
+
 .help { padding-block: 4.25rem; scroll-margin-block-start: 1.4rem; }
 .questions { border-block-start: 1px solid var(--line); }
 .questions details { border-block-end: 1px solid var(--line); }
@@ -301,6 +313,10 @@ h1 span { color: var(--amber); }
   .hero { grid-template-columns: 1fr; gap: 2.15rem; padding-block: 3.25rem 2.45rem; }
   .showcase { max-inline-size: 37rem; }
   .install, .help { padding-block-start: 3rem; }
+  .channels { padding-block-start: 3rem; }
+  .channel-grid { grid-template-columns: 1fr; }
+  .channel-group { padding-inline: 0; }
+  .channel-group + .channel-group { border-inline-start: 0; border-block-start: 1px solid var(--line); }
   .install-grid { grid-template-columns: 1fr; }
 }
 

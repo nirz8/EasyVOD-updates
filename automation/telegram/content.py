@@ -7,8 +7,9 @@ CHANNEL_ID = -1004460240173
 CHANNEL_USERNAME = "EasyVOD"
 BOT_USERNAME = "EasyVODUpdatesBot"
 DOWNLOAD = f"https://github.com/{REPOSITORY}/releases/latest/download/EasyVOD.apk"
-GUIDE = f"https://github.com/{REPOSITORY}"
-ENGLISH = f"https://github.com/{REPOSITORY}/blob/main/README.en.md"
+WEBSITE = "https://nirz8.github.io/EasyVOD-updates/"
+GUIDE = f"{WEBSITE}#install"
+ENGLISH = f"{WEBSITE}en/#install"
 DOWNLOADER_CODE = "9977511"
 MAX_TELEGRAM_NOTES = 240
 CHANNEL_TITLE = "EasyVOD | עדכונים והורדות"
@@ -46,6 +47,7 @@ def welcome(manifest):
         "אין צורך להסיר את האפליקציה — כך נשמרים המועדפים וההגדרות.\n\n"
         f"<b>הגרסה העדכנית: {version}</b>\n"
         "הממשק בעברית כברירת מחדל; אפשר לבחור אנגלית בהגדרות השפה.\n\n"
+        f'🌐 <a href="{WEBSITE}">אתר EasyVOD</a> כולל את רשימת הערוצים ואת מדריכי ההתקנה.\n'
         "🌍 English installation guide is available below.\n"
         "נהנים מהאפליקציה? שתפו את הערוץ עם חברים 💛"
     )
@@ -57,7 +59,7 @@ def welcome(manifest):
             ]}}
 
 
-def announcement(manifest, welcome_id):
+def announcement(manifest):
     version = escape(manifest["versionName"])
     text = f"🚀 <b>EasyVOD {version} זמינה להורדה</b>"
     summary = manifest.get("notesTelegram")
@@ -66,6 +68,6 @@ def announcement(manifest, welcome_id):
     return {"text": text, "parse_mode": "HTML", "link_preview_options": {"is_disabled": True},
             "reply_markup": {"inline_keyboard": [
                 [{"text": "📲 הורדת העדכון", "url": apk_url(REPOSITORY, manifest["versionName"])}],
-                [{"text": "📌 התקנה ועזרה", "url": f"https://t.me/{CHANNEL_USERNAME}/{welcome_id}"},
-                 {"text": "📋 פרטי הגרסה", "url": f"https://github.com/{REPOSITORY}/releases/tag/v{manifest['versionName']}"}],
+                [{"text": "📖 מדריך התקנה", "url": GUIDE}, {"text": "🌍 English guide", "url": ENGLISH}],
+                [{"text": "📋 פרטי הגרסה", "url": f"https://github.com/{REPOSITORY}/releases/tag/v{manifest['versionName']}"}],
             ]}}

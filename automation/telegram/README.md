@@ -26,11 +26,11 @@ delete messages, ban users, invite people, change the channel or add admins.
 2. Check `latest.json`, its application/version and exact APK URL.
 3. Download both APK assets and verify their sizes and SHA-256 hashes.
 4. Reserve the announcement in `state.json` using GitHub's content SHA as a lease.
-5. Post the separate one-line Hebrew summary (`notesTelegram`, up to 240 characters) with APK, installation and release details buttons. The release details button opens the full changelog on GitHub. Older releases without a summary display the title and buttons.
+5. Post the separate one-line Hebrew summary (`notesTelegram`, up to 240 characters) with buttons for the versioned APK, the Hebrew and English installation pages, and release details. The release details button opens the full changelog on GitHub. Older releases without a summary display the title and buttons.
 6. Save the Telegram message ID, update the welcome post's version, and keep it pinned.
 
 The welcome post covers Android installation, Android TV / Google TV setup using
-Downloader code **9977511**, in-app updates, English instructions and support.
+Downloader code **9977511**, in-app updates, and support. Its installation buttons open the [Hebrew](https://nirz8.github.io/EasyVOD-updates/#install) and [English](https://nirz8.github.io/EasyVOD-updates/en/#install) sections of the EasyVOD website.
 The download link always points to the latest stable APK. Announcement buttons
 point to their own immutable versioned APK.
 
