@@ -81,7 +81,7 @@ class ReleaseValidation(Fixture):
         self.assertEqual(DOWNLOAD, pinned['reply_markup']['inline_keyboard'][0][0]['url'])
         discussion = pinned['reply_markup']['inline_keyboard'][-1][0]
         self.assertEqual('💬 קבוצת הדיונים', discussion['text'])
-        self.assertRegex(discussion['url'], r'^https://t\.me/\+[A-Za-z0-9_-]+$')
+        self.assertEqual('https://t.me/EasyVODDiscussion', discussion['url'])
         for message in (pinned, announcement(self.manifest)):
             keyboard = message['reply_markup']['inline_keyboard']
             self.assertEqual(guide_urls, [button['url'] for button in keyboard[1]])

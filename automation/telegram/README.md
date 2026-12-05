@@ -13,7 +13,7 @@ Telegram session is not uploaded to GitHub.
 
 - Repository Actions secret: `TELEGRAM_BOT_TOKEN` for `@EasyVODUpdatesBot`.
 - Channel and pinned post: `channel.json`.
-- Discussion group invite button: `DISCUSSION_BUTTON` in `content.py`.
+- Public discussion group button: `DISCUSSION_BUTTON` in `content.py`.
 - Announcement history and reservations: `state.json`.
 - Workflow: `.github/workflows/telegram.yml`.
 
