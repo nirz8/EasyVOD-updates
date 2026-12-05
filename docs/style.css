@@ -106,6 +106,22 @@ h1 span { color: var(--amber); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-block-start: 1.85rem; }
 .quick-code { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem; margin-block-start: .95rem; color: var(--muted); font-size: .9rem; }
 .quick-code bdi:last-child { margin-inline-start: .25rem; color: var(--amber); letter-spacing: .085em; font-weight: 750; }
+.telegram-invite {
+  max-inline-size: 34ch;
+  margin-block-start: 1.15rem;
+  padding-inline-start: .75rem;
+  border-inline-start: 2px solid #785143;
+  color: var(--muted);
+  font-size: .95rem;
+}
+.telegram-invite a {
+  color: var(--amber);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.telegram-invite a:hover { color: #ffe4cc; }
+
 .button {
   display: inline-flex;
   justify-content: center;
