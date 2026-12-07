@@ -33,7 +33,7 @@ delete messages, ban users, invite people, change the channel or add admins.
 The welcome post covers Android installation, Android TV / Google TV setup using
 Downloader code **9977511**, in-app updates, and support. It also links to the
 discussion group for questions, bug reports, and feature suggestions. Its
-installation buttons open the [Hebrew](https://nirz8.github.io/EasyVOD-updates/#install) and [English](https://nirz8.github.io/EasyVOD-updates/en/#install) sections of the EasyVOD website.
+installation buttons open the [Hebrew](https://nirz8.github.io/EasyVOD-updates/) and [English](https://nirz8.github.io/EasyVOD-updates/en/) homepages.
 The download link always points to the latest stable APK. Announcement buttons
 point to their own immutable versioned APK.
 

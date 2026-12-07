@@ -73,8 +73,8 @@ class ReleaseValidation(Fixture):
 
     def test_welcome_and_announcements_link_to_guides_and_discussion(self):
         guide_urls = [
-            'https://nirz8.github.io/EasyVOD-updates/#install',
-            'https://nirz8.github.io/EasyVOD-updates/en/#install',
+            'https://nirz8.github.io/EasyVOD-updates/',
+            'https://nirz8.github.io/EasyVOD-updates/en/',
         ]
         pinned = welcome(self.manifest)
         self.assertIn('href="https://nirz8.github.io/EasyVOD-updates/"', pinned['text'])

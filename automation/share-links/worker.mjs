@@ -1,4 +1,5 @@
-const landing = 'https://nirz8.github.io/EasyVOD-updates/open/';
+const landing = 'https://nirz8.github.io/EasyVOD-updates/';
+const contentPath = /^\/open\/[A-Za-z0-9_-]{1,1800}$/;
 const association = [{
   relation: ['delegate_permission/common.handle_all_urls'],
   target: {
@@ -15,19 +16,25 @@ export default {
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
     }
-    switch (new URL(request.url).pathname) {
+    const path = new URL(request.url).pathname;
+    switch (path) {
       case '/.well-known/assetlinks.json':
         return new Response(request.method === 'HEAD' ? null : JSON.stringify(association), {
           headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=3600' }
         });
       case '/open':
-        // A redirect without a fragment preserves the shared item in the browser.
+        // An empty fragment drops the content token from legacy share URLs.
         return new Response(null, {
           status: 302,
-          headers: { Location: landing, 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store' }
+          headers: { Location: landing + '#', 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store' }
         });
       default:
-        return new Response(null, { status: 404 });
+        return contentPath.test(path)
+          ? new Response(null, {
+              status: 302,
+              headers: { Location: landing, 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store' }
+            })
+          : new Response(null, { status: 404 });
     }
   }
 };
