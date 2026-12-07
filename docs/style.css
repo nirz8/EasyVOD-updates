@@ -107,20 +107,18 @@ h1 span { color: var(--amber); }
 .quick-code { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem; margin-block-start: .95rem; color: var(--muted); font-size: .9rem; }
 .quick-code bdi:last-child { margin-inline-start: .25rem; color: var(--amber); letter-spacing: .085em; font-weight: 750; }
 .telegram-invite {
-  max-inline-size: 34ch;
   margin-block-start: 1.15rem;
-  padding-inline-start: .75rem;
-  border-inline-start: 2px solid #785143;
-  color: var(--muted);
-  font-size: .95rem;
 }
-.telegram-invite a {
-  color: var(--amber);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: .2em;
+.button.telegram-button {
+  color: #e9f7ff;
+  background: #164b67;
+  border-color: #3c819f;
 }
-.telegram-invite a:hover { color: #ffe4cc; }
+.telegram-button:hover { background: #215d7a; }
+.telegram-icon { background: currentColor; clip-path: polygon(7% 43%, 94% 9%, 79% 91%, 50% 69%, 36% 83%, 38% 55%, 79% 24%, 30% 53%); }
+.share-landing { max-inline-size: 38rem; padding-block: clamp(3rem, 12vh, 8rem); }
+.share-landing h1 { font-size: clamp(2rem, 7vw, 3.6rem); }
+.share-landing .quick-code a { text-decoration: underline; }
 
 .button {
   display: inline-flex;
