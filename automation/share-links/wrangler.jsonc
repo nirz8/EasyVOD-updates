@@ -4,5 +4,15 @@
   "compatibility_date": "2026-12-07",
   "workers_dev": true,
   "preview_urls": false,
-  "observability": { "enabled": false }
+  "observability": { "enabled": false },
+  "d1_databases": [{
+    "binding": "SHARE_LINKS",
+    "database_name": "easyvod-share-links",
+    "database_id": "f7d74cfb-5256-4706-8fc8-5cddc3ab096b"
+  }],
+  "ratelimits": [{
+    "name": "CREATE_LIMIT",
+    "namespace_id": "11931017",
+    "simple": { "limit": 30, "period": 60 }
+  }]
 }
