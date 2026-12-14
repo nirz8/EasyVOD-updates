@@ -108,10 +108,11 @@
       "message_id": 21
     },
     "v0.18.19": {
-      "status": "pending",
+      "status": "sent",
       "release_id": 481842859,
       "version_code": 57,
-      "reserved_at": "2026-12-14T15:15:07.395668+00:00"
+      "reserved_at": "2026-12-14T15:15:07.395668+00:00",
+      "message_id": 22
     }
   }
 }
