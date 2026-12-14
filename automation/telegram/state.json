@@ -106,6 +106,12 @@
       "version_code": 55,
       "reserved_at": "2026-12-13T13:51:08.782913+00:00",
       "message_id": 21
+    },
+    "v0.18.19": {
+      "status": "pending",
+      "release_id": 481842859,
+      "version_code": 57,
+      "reserved_at": "2026-12-14T15:15:07.395668+00:00"
     }
   }
 }
